@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Portfolio Database Config</title>
+  
+  <!-- Fonts & Core stylesheet link -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="grid-bg min-h-screen text-slate-100 relative overflow-x-hidden p-6">
+
+  <!-- Interactive particles canvas background same as landing -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Notification Popup alert -->
+  <div id="save-notification" class="hidden"></div>
+
+  <!-- AUTHENTICATION PROTECTED screen -->
+  <div id="auth-screen" class="min-h-[85vh] flex items-center justify-center">
+    <div class="glass-panel p-8 rounded-3xl border border-cyan-950/40 w-full max-w-sm text-center relative overflow-hidden">
+      <!-- Glow effect -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 blur-xl rounded-full"></div>
+      
+      <div class="w-16 h-16 bg-cyan-950/30 text-cyan-400 border border-cyan-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path>
+        </svg>
+      </div>
+      
+      <h2 class="text-2xl font-black text-white uppercase tracking-tight mb-2">PORTAL ACCESS</h2>
+      <p class="text-xs text-slate-400 mb-6 font-sans">
+        This panel logs edits to the active browser environment database. Enter password to connect.
+      </p>
+
+      <form id="auth-form" class="space-y-4">
+        <div class="text-left">
+          <label for="auth-password" class="font-mono text-[10px] uppercase tracking-widest text-slate-500 block mb-2">Gate Passcode</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" 
+                 class="w-full p-3 bg-slate-950/60 border border-slate-900 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-center font-mono text-cyan-300 font-bold">
+        </div>
+        
+        <div id="auth-error" class="hidden p-3 rounded-lg text-xs font-mono border bg-rose-950/20 text-rose-400 border-rose-500/10"></div>
+        
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 font-mono font-bold uppercase tracking-wider text-xs text-slate-955">
+          Decrypt Session
+        </button>
+      </form>
+
+      <div class="mt-8 pt-4 border-t border-slate-900/50 text-left text-[11px] font-sans text-slate-500 leading-relaxed">
+        <span class="font-mono font-bold text-slate-400 block mb-1">Developer Notice:</span>
+        For live testing, use the default gate key: <code class="text-cyan-400 font-bold font-mono">admin123</code>. (SHA-256 hash validation occurs client-side).
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONFIGURATION DASHBOARD screen -->
+  <div id="admin-dashboard" class="hidden max-w-5xl mx-auto py-8">
+    
+    <!-- Top Dashboard Header Navigation -->
+    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-white/5">
+      <div>
+        <a href="/" class="text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 mb-2 uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+          </svg>
+          Back to Live Site
+        </a>
+        <h1 class="text-3xl font-black text-white uppercase tracking-tight">PORTFOLIO EDIT ENGINE</h1>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <button id="reset-btn" type="button" class="px-4 py-2 text-xs font-mono bg-slate-950 text-slate-400 hover:text-white border border-slate-800 rounded-md transition-colors">
+          Reset Default Code
+        </button>
+        <button id="logout-btn" type="button" class="px-4 py-2 text-xs font-mono bg-cyan-950/30 text-cyan-400 hover:text-white border border-cyan-500/20 rounded-md transition-colors">
+          Lock Session
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Form Element -->
+    <form id="admin-form" class="space-y-10">
+
+      <!-- SECTION: Hero Title and Tagline -->
+      <section class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-950/40 space-y-6">
+        <h2 class="text-lg font-bold text-white uppercase tracking-wide border-b border-cyan-500/10 pb-3 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          Hero Header Parameters
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col">
+            <label for="edit-hero-name" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">Public Name</label>
+            <input type="text" id="edit-hero-name" required 
+                   class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white">
+          </div>
+          <div class="flex flex-col">
+            <label for="edit-hero-title" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">Typist Phrase Streams (vertical bar separated)</label>
+            <input type="text" id="edit-hero-title" required 
+                   class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white font-mono text-xs">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="md:col-span-3 flex flex-col">
+            <label for="edit-hero-tagline" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">Sub-Header Tagline text</label>
+            <textarea id="edit-hero-tagline" rows="3" required 
+                      class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white leading-relaxed"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label for="edit-hero-cta" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">CTA Button Label</label>
+            <input type="text" id="edit-hero-cta" required 
+                   class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: About section bio and goals -->
+      <section class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-950/40 space-y-6">
+        <h2 class="text-lg font-bold text-white uppercase tracking-wide border-b border-cyan-500/10 pb-3 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          Personal Bio & Education
+        </h2>
+        
+        <div class="flex flex-col">
+          <label for="edit-about-bio" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">About Summary Biography</label>
+          <textarea id="edit-about-bio" rows="4" required 
+                    class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white leading-relaxed"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col">
+            <label for="edit-about-education" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">Degree & Institute Board (supports linebreaks)</label>
+            <textarea id="edit-about-education" rows="3" required 
+                      class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white font-sans leading-relaxed"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label for="edit-about-goal" class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-semibold">Core Career Goal</label>
+            <textarea id="edit-about-goal" rows="3" required 
+                      class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-cyan-500 text-white leading-relaxed"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Skills manager board -->
+      <section class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-950/40 space-y-6">
+        <div class="flex items-center justify-between border-b border-cyan-500/10 pb-3">
+          <h2 class="text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            Skill Progress Levels
+          </h2>
+          <button id="add-skill-btn" type="button" class="p-1.5 px-3.5 bg-cyan-950/30 text-cyan-300 hover:text-white border border-cyan-500/20 text-xs font-mono font-bold rounded-full flex items-center gap-1 transition-all">
+            + Append Tag
+          </button>
+        </div>
+        
+        <div id="skills-edit-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- SECTION: Projects Cards builder -->
+      <section class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-950/40 space-y-6">
+        <div class="flex items-center justify-between border-b border-cyan-500/10 pb-3">
+          <h2 class="text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            Endpoints Showcase (Projects)
+          </h2>
+          <button id="add-project-btn" type="button" class="p-1.5 px-3.5 bg-cyan-950/30 text-cyan-300 hover:text-white border border-cyan-500/20 text-xs font-mono font-bold rounded-full flex items-center gap-1 transition-all">
+            + Append Project
+          </button>
+        </div>
+
+        <div id="projects-edit-list" class="space-y-6">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- SECTION: Sync & Export live file (Extremely smart feature requested by user) -->
+      <section class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-950/30 space-y-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 blur-3xl pointer-events-none"></div>
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-500/10 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-cyan-300 uppercase tracking-wide flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              Synchronize / Export Main Source Data
+            </h2>
+            <p class="text-[11px] text-slate-500 font-sans mt-1 leading-relaxed max-w-xl">
+              Edits made above save immediately to this browser's <code class="text-cyan-400">localStorage</code>. To make your changes permanent and visible for <strong class="text-cyan-300 underline font-normal">all web visitors</strong>, copy the output below and paste it directly into your local <code class="text-slate-300">script.js</code> file!
+            </p>
+          </div>
+          <button id="copy-code-btn" type="button" class="p-2 px-4 text-xs font-mono font-bold bg-cyan-600 hover:bg-slate-800 text-slate-955 rounded-md transition-all self-end sm:self-center">
+            Copy JS Constant Block
+          </button>
+        </div>
+
+        <div class="flex flex-col">
+          <textarea id="code-exporter-box" readonly rows="8" 
+                    class="w-full p-4 bg-slate-950 border border-slate-900 rounded-xl text-xs font-mono text-emerald-400 leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </section>
+
+      <!-- SUBMIT GROUP footer bar -->
+      <div class="p-4 rounded-2xl bg-slate-950/50 border border-slate-900/40 flex items-center justify-between">
+        <span class="text-xs text-slate-500 font-mono hidden sm:inline-block">Status: Client DB active.</span>
+        
+        <button type="submit" class="w-full sm:w-auto p-4 px-12 bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 text-slate-955 font-mono font-bold uppercase tracking-wider text-xs rounded-xl shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/20 transition-all">
+          Sync Database Changes
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- System Javascript Entry -->
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
